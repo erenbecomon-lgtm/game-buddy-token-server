@@ -40,6 +40,15 @@ app.get('/', (req, res) => {
   });
 });
 
+// --- ADDED FOR DEBUGGING ---
+app.get('/debug-env', (req, res) => {
+  res.json({
+    agora_app_id_is_set: !!process.env.AGORA_APP_ID,
+    agora_app_certificate_is_set: !!process.env.AGORA_APP_CERTIFICATE,
+  });
+});
+// --------------------------
+
 app.post('/generateAgoraToken', generateToken);
 
 const port = process.env.PORT || 5000;
